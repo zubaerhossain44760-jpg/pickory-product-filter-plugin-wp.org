@@ -87,10 +87,13 @@ $mobile_drawer       = ! empty( $options['mobile_drawer_enabled'] );
 		<?php endif; ?>
 
 		<?php
-		// Pre-fetch taxonomy terms in a single batched query for all enabled term-based sections.
-		$needed_taxonomies = array();
+		// Pre-fetch taxonomy terms in a single batched query for all needed term-based sections.
+		// In shortcode-scoped mode the sections array is already narrowed to only requested keys,
+		// so we include all of them regardless of the global enabled flag.
+		$is_shortcode_scoped = ! empty( $requested_sections );
+		$needed_taxonomies   = array();
 		foreach ( $sections as $key => $config ) {
-			if ( empty( $config['enabled'] ) ) {
+			if ( ! $is_shortcode_scoped && empty( $config['enabled'] ) ) {
 				continue;
 			}
 			$ppfx_type = $config['type'] ?? 'checkbox';
@@ -115,7 +118,7 @@ $mobile_drawer       = ! empty( $options['mobile_drawer_enabled'] );
 		}
 
 		foreach ( $sections as $key => $config ) :
-			if ( empty( $config['enabled'] ) ) {
+			if ( ! $is_shortcode_scoped && empty( $config['enabled'] ) ) {
 				continue;
 			}
 

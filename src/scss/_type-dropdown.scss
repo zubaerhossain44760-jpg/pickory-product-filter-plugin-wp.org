@@ -43,10 +43,7 @@
       border-color: v("primary-color", $primary-color);
       color: v("text-color", $text-color);
       background-color: v("dropdown-bg", $dropdown-bg);
-
-      // Fixed: Added $raw-primary-rgb fallback so box-shadow never breaks
-      box-shadow: 0 0 0 3px
-        rgba(var(--ppfx-primary-rgb, #{$raw-primary-rgb}), 0.18);
+      box-shadow: 0 0 0 3px rgba($raw-primary, 0.18);
     }
 
     &:disabled {

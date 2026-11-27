@@ -10,7 +10,6 @@
   padding: v("container-padding", $container-padding);
   border-radius: v("container-border-radius", $container-border-radius);
   box-shadow: v("container-box-shadow", $container-box-shadow);
-  width: 100%;
   max-width: 100%;
 
   // Generic custom scrollbar for all scrollable areas in the filter (including the panel itself in drawer mode)
@@ -170,7 +169,7 @@
     &:hover {
       background: v("apply-btn-hover-bg", $apply-btn-hover-bg);
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgb(var(--ppfx-primary-rgb), 0.2);
+      box-shadow: 0 4px 12px rgba($raw-primary, 0.2);
     }
 
     &:active {
